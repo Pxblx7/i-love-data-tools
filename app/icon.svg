@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Database cylinder -->
+  <ellipse cx="16" cy="8" rx="10" ry="4" fill="#6366f1"/>
+  <rect x="6" y="8" width="20" height="14" fill="#6366f1"/>
+  <ellipse cx="16" cy="22" rx="10" ry="4" fill="#4f46e5"/>
+  <!-- Highlight line -->
+  <ellipse cx="16" cy="8" rx="10" ry="4" fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+  <line x1="6" y1="14" x2="26" y2="14" stroke="#a5b4fc" stroke-width="1" opacity="0.5"/>
+</svg>
