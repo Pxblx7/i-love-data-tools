@@ -1,122 +1,67 @@
-# 🛠️ i-love-data-tools
+# i-love-data-tools
 
-> Privacy-first, client-side data tools. No ads. No server. Your data never leaves your browser.
+**Four data tools that run in your browser, so your data stays with you.**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)](https://typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[Open the app](https://ilovedatatools.pxblx.com) · [Portfolio](https://www.pxblx.com)
 
-Inspired by [ilovepdf.com](https://ilovepdf.com) — a suite of 4 browser-based tools for developers and data analysts who care about privacy. Zero page reloads, zero data leaks.
+![The Privacy Scrubber hides an email, a phone, a card and an IP address in example data](docs/images/privacy-scrubber.png)
 
----
+## The problem
 
-## ✨ Tools
+Online JSON and CSV tools are handy, but you often can't tell what happens to the text you paste. That matters when it holds customer emails, phone numbers or cards.
 
-### 🧬 JSON Editor & Validator
-A professional-grade JSON editor powered by CodeMirror 6.
-- Syntax highlighting, real-time lint errors, and inline validation
-- Pretty-print and minify with one click
-- Collapsible tree view for exploring deep structures
-- One-click PII scrubbing directly in the editor
+These tools work inside the browser. The app has no API, no analytics, no ads and no accounts, and its security policy blocks connections to other sites.
 
-### 🔄 CSV ↔ JSON Converter
-Bidirectional CSV and JSON conversion with smart delimiter detection.
-- Auto-detects comma, semicolon, tab, and pipe delimiters
-- Live data preview table (first 100 rows) for immediate validation
-- Download output as `.json` or `.csv`
-- PII scrubbing before export
+## The tools
 
-### 📐 JSON Flattener — "The Excelizer"
-Flatten deeply nested JSON into flat key-value pairs — perfect for Excel, analytics, and BI tools.
-- Supports dot `.`, underscore `_`, and slash `/` key separators
-- Full round-trip: flatten → edit → unflatten with no data loss
-- Key count shown at a glance
-- Download as flat JSON
+| Tool | What it does |
+|---|---|
+| **JSON Editor** | Marks errors as you type, formats or minifies, and shows a tree view |
+| **CSV to JSON, and back** | Detects the separator and previews the first 100 rows |
+| **JSON Flattener** | Turns nested JSON into flat columns for Excel, and back |
+| **Privacy Scrubber** | Hides emails, cards, US and Mexican phones, and IPv4 addresses, or only highlights them |
 
-### 🔒 Local Privacy Scrubber
-Detect and redact sensitive data entirely in your browser.
-- Emails, credit card numbers (Luhn-validated to eliminate false positives), phone numbers (US +1 and MX +52), and IPv4 addresses
-- **Highlight mode** — visualize PII in color without modifying the original text
-- Redaction summary with per-category counts
-- Clear `[REDACTED_EMAIL]`, `[REDACTED_CC]`, `[REDACTED_PHONE]`, `[REDACTED_IP]` tokens
+## Decisions worth reading
 
----
+**Hide too much rather than too little.** A plain 10-digit number may be an order number or a phone, so the scrubber hides it. Card numbers need more care, so they must pass the Luhn check, the formula that real card numbers follow.
 
-## 🔐 Privacy by design
+**Long texts are read in full.** An earlier version stopped after 500,000 characters without saying so, and a card next to its expiry date could stay visible. The patterns now do a limited amount of work per character, so the scrubber can read everything without freezing the page. Tests cover both cases. See [`lib/pii.ts`](lib/pii.ts).
 
-- **100% client-side** — zero network requests after the initial page load
-- **No analytics, no tracking, no ads** — ever
-- **Static export** — just HTML, JS, and CSS served from a CDN
-- **No account required** — open the page and start working
+**Exact versions for every package.** Installing the project next year gives the same code as today.
 
----
-
-## 🆚 Why not just use jsonformatter.com or similar?
-
-|  | i-love-data-tools | Typical online tools |
-|---|---|---|
-| Ads | ❌ None | ✅ Everywhere |
-| Data sent to a server | ❌ Never | ✅ Always |
-| Works offline | ✅ Yes (static) | ❌ No |
-| Built-in PII scrubbing | ✅ Yes | ❌ Rarely |
-| MX + US phone detection | ✅ Yes | ❌ No |
-| Credit card Luhn validation | ✅ Yes | ❌ No |
-| Dark mode first | ✅ Yes | ❌ Mostly light |
-| Open source | ✅ Yes | ❌ Usually not |
-
----
-
-## 🤖 About this project
-
-This project is a portfolio showcase of **AI-assisted product development** (vibe-coding) — demonstrating how a Product Manager can ship production-quality software by effectively collaborating with AI tools.
-
-Designed and built by **[Pablo Arroyo — Product Manager](https://www.pxblx.com)**
-
----
-
-## 🚀 Getting started
+## Tests
 
 ```bash
-# Install dependencies
-pnpm install
+pnpm test:unit   # 72 unit tests (Vitest)
+pnpm test:e2e    # 28 browser tests (Playwright)
+```
 
-# Start dev server
+There is also a [manual test guide](docs/manual-tests.md) with example data.
+
+## How it is built
+
+Next.js 16, React 19 and TypeScript in strict mode. The interface uses Tailwind CSS 4 and shadcn/ui, the editor is CodeMirror 6, and PapaParse reads the CSV files. It runs on Vercel.
+
+I build with AI coding tools, and I check the result with tests.
+
+## Run it
+
+```bash
+git clone https://github.com/Pxblx7/i-love-data-tools.git
+cd i-love-data-tools
+pnpm install
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
----
+## Limits
 
-## 🧪 Tests
+- The scrubber finds patterns. It does not find names or street addresses, so read the result before you share it.
+- If your JSON keys contain the separator (for example `user_id` with `_`), flattening and going back changes them. Choose another separator.
 
-```bash
-pnpm test:unit   # 72 unit tests (Vitest)
-pnpm test:e2e    # 28 E2E tests (Playwright)
-```
+## About me
 
-A step-by-step manual test guide with dummy data is available at [`docs/manual-tests.md`](docs/manual-tests.md).
+I'm Pablo Arroyo, Forward Deployed / Solutions Engineer. I work remotely from Mexico.
 
----
-
-## 🏗️ Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16 (App Router, static export) |
-| Language | TypeScript 5.8 (strict) |
-| Styling | Tailwind CSS 4 + shadcn/ui (New York) |
-| Editor | CodeMirror 6 |
-| CSV parsing | PapaParse |
-| JSON flattening | flat |
-| Toasts | Sonner |
-| Unit tests | Vitest |
-| E2E tests | Playwright |
-| Package manager | pnpm (exact version pinning) |
-
----
-
-## ☕ Support
-
-If this project helped you, consider [buying me a coffee](https://ko-fi.com/pabloarroyo).
+[Portfolio](https://www.pxblx.com) · [Buy me a coffee](https://ko-fi.com/pabloarroyo) · [MIT license](LICENSE)
