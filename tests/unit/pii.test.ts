@@ -131,3 +131,37 @@ describe("PII — edge cases", () => {
     expect(counts.ip).toBe(1);
   });
 });
+
+describe("PII — long inputs", () => {
+  it("scrubs PII placed after 500,000 characters", () => {
+    const { output, counts } = scrubPii("x ".repeat(300_000) + "ana@example.com");
+    expect(counts.email).toBe(1);
+    expect(output.endsWith("[REDACTED_EMAIL]")).toBe(true);
+  });
+
+  it("scans a long run of letters without freezing", () => {
+    const start = performance.now();
+    scrubPii("a".repeat(600_000));
+    expect(performance.now() - start).toBeLessThan(5_000);
+  });
+});
+
+describe("PII — nothing left half visible", () => {
+  it("redacts a card followed by its expiry date", () => {
+    expect(scrubPii("4532015112830366 12/28").output).toBe("[REDACTED_CC] 12/28");
+    expect(scrubPii("4532 0151 1283 0366 12/28").output).toBe("[REDACTED_CC] 12/28");
+  });
+
+  it("redacts a 13-digit card", () => {
+    expect(scrubPii("card 4222222222222 end").output).toBe("card [REDACTED_CC] end");
+  });
+
+  it("redacts a whole number, not only its last digits", () => {
+    expect(scrubPii("id 1234567890123456").output).toBe("id [REDACTED_PHONE]");
+    expect(scrubPii("+442079460958").output).toBe("[REDACTED_PHONE]");
+  });
+
+  it("redacts an email with a very long local part", () => {
+    expect(scrubPii("a".repeat(100) + "@example.com").output).toBe("[REDACTED_EMAIL]");
+  });
+});

@@ -63,6 +63,14 @@ test.describe("PII Scrubber", () => {
     await expect(page.locator("pre")).toContainText("test@example.com");
   });
 
+  test("scrubs an email at the end of a very long text", async ({ page }) => {
+    const input = page.getByTestId("pii-input");
+    await input.fill("x ".repeat(300_000) + "alice@example.com");
+    await page.getByRole("button", { name: /Scrub PII/i }).click();
+    const value = await input.inputValue();
+    expect(value.endsWith("[REDACTED_EMAIL]")).toBe(true);
+  });
+
   test("clear button resets input", async ({ page }) => {
     await page.getByTestId("pii-input").fill(TEXT_WITH_PII);
     await page.getByRole("button", { name: /Clear/i }).click();
