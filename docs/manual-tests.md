@@ -392,7 +392,7 @@ Reference number: 5551234567 (10-digit order ID)
 Invalid card: 1234567890123456
 ```
 
-**Expected:** `1234567890123456` fails the Luhn check and is **not** redacted as a credit card. However, the phone regex may still match a 10-digit substring (e.g. the last 10 digits `7890123456`), producing `123456[REDACTED_PHONE]`. This is expected — it's the known phone false-positive on plain numeric strings (see 5d).
+**Expected:** `1234567890123456` fails the Luhn check, so it is **not** labelled as a credit card. The phone rule still takes it and hides the whole number: `[REDACTED_PHONE]`. This is expected — it's the known phone false-positive on plain numeric strings (see 5d).
 
 ---
 

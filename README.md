@@ -92,8 +92,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ## 🧪 Tests
 
 ```bash
-pnpm test:unit   # 66 unit tests (Vitest)
-pnpm test:e2e    # 27 E2E tests (Playwright)
+pnpm test:unit   # 72 unit tests (Vitest)
+pnpm test:e2e    # 28 E2E tests (Playwright)
 ```
 
 A step-by-step manual test guide with dummy data is available at [`docs/manual-tests.md`](docs/manual-tests.md).
