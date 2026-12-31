@@ -67,8 +67,8 @@ export default function HomePage() {
       {/* Hero */}
       <section className="border-b bg-gradient-to-b from-primary/5 to-background">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center flex flex-col items-center gap-6">
-          <Badge variant="success" className="gap-1.5 text-sm px-3 py-1">
-            <Shield className="size-3.5" />
+          <Badge variant="success" className="gap-1.5 text-sm px-3 py-1 whitespace-normal">
+            <Shield className="size-3.5 shrink-0" />
             Client-Side Only — Your data never leaves your browser
           </Badge>
 
