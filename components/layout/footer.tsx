@@ -36,7 +36,7 @@ export function Footer() {
             </Button>
           </a>
 
-          <p>
+          <p className="text-center sm:text-left">
             Designed and built by{" "}
             <a
               href="https://www.pxblx.com"
@@ -44,7 +44,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="font-bold text-primary hover:underline"
             >
-              Pablo Arroyo — Product Manager
+              Pablo Arroyo, Forward Deployed / Solutions Engineer
             </a>
           </p>
         </div>

@@ -2,7 +2,7 @@
 
 **Four data tools that run in your browser, so your data stays with you.**
 
-[Open the app](https://ilovedatatools.pxblx.com) · [Portfolio](https://www.pxblx.com) · [Leer en español](README.es.md)
+[Open the app](https://ilovedatatools.pxblx.com) · [Portfolio](https://www.pxblx.com)
 
 ![The Privacy Scrubber hides an email, a phone, a card and an IP address in example data](docs/images/privacy-scrubber.png)
 
